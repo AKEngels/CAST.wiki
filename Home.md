@@ -1,0 +1,23 @@
+# Welcome to the cast wiki!
+
+### CURRENT PAGES:
+* Not really about CAST
+  * [How to clone a github repository on ECPC](https://github.com/djmuw/cast/wiki/How-to-clone-a-github-repository-on-ECPC)
+  * [How to compile GCC on ECPC](https://github.com/djmuw/cast/wiki/How-to-compile-GCC-on-ECPC)
+  * [How to build googletest on windows](https://github.com/djmuw/cast/wiki/How-to-build-googletest-on-windows)
+* [How to build CAST](https://github.com/djmuw/cast/wiki/How-to-build-CAST)
+* Programming in CAST
+  * [Settings in CAST.txt](https://github.com/djmuw/cast/wiki/Settings-in-CAST.txt)
+  * [CAST and Python](https://github.com/djmuw/cast/wiki/CAST-and-Python)
+* Understanding CAST
+  * [Guide to internal coordinates in CAST](https://github.com/djmuw/cast/wiki/Guide-to-internal-coordinates-in-CAST)
+  * [Overview of calculation of nonbonded interactions in CAST](https://github.com/djmuw/cast/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
+
+You  should really read these guides on branching workflow with git:
+http://nvie.com/posts/a-successful-git-branching-model/
+https://de.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
+
+If you wonder how to merge only certain commits, use git cherry-pick! (For example when you work on the release-branch and have removed some unfinished code to tidy up the whole thing)
+
+Also nice to read:
+https://guides.github.com/features/issues/
