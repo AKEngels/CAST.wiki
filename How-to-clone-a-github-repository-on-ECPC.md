@@ -1,6 +1,6 @@
-##How to clone a github-repository on ECPC:
+## How to clone a github-repository on ECPC:
 
-###1. Generate a new SSH key (if you don't already have one)
+### 1. Generate a new SSH key (if you don't already have one)
 
 - $ ssh-keygen -t rsa -b 4096 -C "your_email@thatYouUsedForGithub.com"
 - (Creates a new ssh key, using the provided email as a label)
@@ -11,14 +11,14 @@
 
 - After you enter a passphrase, you'll be given the fingerprint, or id, of your SSH key
 
-###2. Add your key to the ssh-agent:
+### 2. Add your key to the ssh-agent:
 
 - $ ssh-agent /bin/sh
 - $ ssh-add ~/.ssh/id_rsa
 - $ exit
 
 
-###3. Add your SSH key to your github-account
+### 3. Add your SSH key to your github-account
 
 Go to the github website. In the top right corner of any github-page, click your profile photo, then click Settings.
 In the user settings sidebar, click SSH keys.
@@ -27,7 +27,7 @@ Paste the output of "$ cat ~/.ssh/id_rsa.pub" to the field.
 Click Add key.
 Confirm the action by entering your GitHub password.
 
-###4. Test the connection
+### 4. Test the connection
 Open Terminal on ECPC and enter:
 
 - $ ssh -T git@github.com
@@ -39,7 +39,7 @@ Open Terminal on ECPC and enter:
 
 - If you get "Hi username! You've successfully authenticated, but GitHub does not provide shell access." everything worked.
 
-###5. Clone a repository
+### 5. Clone a repository
 
 - Chose a folder. 
 - $ git clone git@github.com:djmuw/cast.git
