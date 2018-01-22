@@ -2,16 +2,16 @@
 
 ### CURRENT PAGES:
 * Not really about CAST
-  * [How to clone a github repository on ECPC](https://github.com/djmuw/cast/wiki/How-to-clone-a-github-repository-on-ECPC)
-  * [How to compile GCC on ECPC](https://github.com/djmuw/cast/wiki/How-to-compile-GCC-on-ECPC)
-  * [How to build googletest on windows](https://github.com/djmuw/cast/wiki/How-to-build-googletest-on-windows)
-* [How to build CAST](https://github.com/djmuw/cast/wiki/How-to-build-CAST)
+  * [How to clone a github repository on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-clone-a-github-repository-on-ECPC)
+  * [How to compile GCC on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-compile-GCC-on-ECPC)
+  * [How to build googletest on windows](https://github.com/AKEngels/CAST/wiki/How-to-build-googletest-on-windows)
+* [How to build CAST](https://github.com/AKEngels/CAST/wiki/How-to-build-CAST)
 * Programming in CAST
-  * [Settings in CAST.txt](https://github.com/djmuw/cast/wiki/Settings-in-CAST.txt)
-  * [CAST and Python](https://github.com/djmuw/cast/wiki/CAST-and-Python)
+  * [Settings in CAST.txt](https://github.com/AKEngels/CAST/wiki/Settings-in-CAST.txt)
+  * [CAST and Python](https://github.com/AKEngels/CAST/wiki/CAST-and-Python)
 * Understanding CAST
-  * [Guide to internal coordinates in CAST](https://github.com/djmuw/cast/wiki/Guide-to-internal-coordinates-in-CAST)
-  * [Overview of calculation of nonbonded interactions in CAST](https://github.com/djmuw/cast/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
+  * [Guide to internal coordinates in CAST](https://github.com/AKEngels/CAST/wiki/Guide-to-internal-coordinates-in-CAST)
+  * [Overview of calculation of nonbonded interactions in CAST](https://github.com/AKEngels/CAST/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
 
 You  should really read these guides on branching workflow with git:
 http://nvie.com/posts/a-successful-git-branching-model/
