@@ -13,7 +13,7 @@ ______________
 
 ...on ECPC:
 
-* clone git-repository
+* clone git-repository (The repository is already cloned in /apps/CAST/. The password for the ssh key is the same as for the github-account AKEngels.)
 * Use cmd to enter folder optional_files/
 * Run "/apps/premake5/premake5 gmake"
 * Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++-5" or "make config=armadillo_release_x64 CXX=g++-5"
@@ -33,4 +33,4 @@ ______________
 * On the linux cluster, go to sub-directory optional_files/project/ of the git-repository and run "make config=armadillo_release_x64 CXX='/apps/mpich/2.1.4.1p1/bin/mpicxx -cxx=/apps/gcc-6.1/bin/g++-6.1 -static-libstdc++ -static-libgcc'"
 * Executable is dropped in directory optional_files/build/
 
-Periodically, the premake5 binary should be updated from https://premake.github.io/ . For now, a Makefile for ECPC is already included in the reporistory. 
+Periodically, the premake5 binary should be updated from https://premake.github.io/ . 
