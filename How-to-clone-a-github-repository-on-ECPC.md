@@ -42,7 +42,7 @@ Open Terminal on ECPC and enter:
 ### 5. Clone a repository
 
 - Chose a folder. 
-- $ git clone git@github.com:djmuw/cast.git
+- $ git clone git@github.com:AKEngels/CAST.git
 - enter your password (for the ssh key, not github)
 - git pull
 - happytime
