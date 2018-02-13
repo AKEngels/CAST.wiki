@@ -13,7 +13,7 @@ ______________
 
 ...on ECPC:
 
-* clone git-repository (the repository is already cloned in /apps/CAST/)
+* clone git-repository (the repository is already cloned in /apps/CAST/ for "public" use)
 * Use cmd to enter folder optional_files/
 * Run "/apps/premake5/premake5 gmake"
 * Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++-5" or "make config=armadillo_release_x64 CXX=g++-5"
