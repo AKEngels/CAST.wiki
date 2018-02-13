@@ -13,7 +13,7 @@ ______________
 
 ...on ECPC:
 
-* clone git-repository (The repository is already cloned in /apps/CAST/. The password for the ssh key is the same as for the github-account AKEngels.)
+* clone git-repository (the repository is already cloned in /apps/CAST/)
 * Use cmd to enter folder optional_files/
 * Run "/apps/premake5/premake5 gmake"
 * Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++-5" or "make config=armadillo_release_x64 CXX=g++-5"
