@@ -13,14 +13,17 @@ ______________
 
 ...on ECPC:
 
-* clone git-repository (the repository is already cloned in /apps/CAST/ for "public" use)
+* clone git-repository 
 * Use cmd to enter folder optional_files/
 * Run "/apps/premake5/premake5 gmake"
 * Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++-5" or "make config=armadillo_release_x64 CXX=g++-5"
 * Executable is dropped in directory optional_files/build/
 
-On nodes 1 to 7 (?) some libraries are missing and can be found in the apps-folder instead. To find them add the following line in your .cshrc file:   
+On nodes 1 to 7 (?) some libraries are missing and can be found in the apps-folder instead. To find them the following line must be added in your submit or your .cshrc file:   
 setenv LD_LIBRARY_PATH /apps/lib64:${LD_LIBRARY_PATH} 
+(If you use the submit files saved in /apps/CAST/, you don't need to worry about that as the line is already added there.)
+
+The repository is already cloned for public use into the folder /apps/CAST/CAST. To update it just run the bash file update.sh as sudo user. It pulls the repo, runs premake and builds the three configurations "release_x64", "python_release_x64" and "armadillo_release_x64".
 
 ______________
 
