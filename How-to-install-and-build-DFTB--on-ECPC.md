@@ -7,4 +7,4 @@
 - $ make -j4
 - $ sudo make install
 
-- in .cshrc: alias dftb+ /apps/dftbplus/bin/dftb+
+[- in .cshrc: alias dftb+ /apps/dftbplus/bin/dftb+]
