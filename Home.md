@@ -5,6 +5,7 @@
   * [How to clone a github repository on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-clone-a-github-repository-on-ECPC)
   * [How to compile GCC on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-compile-GCC-on-ECPC)
   * [How to build googletest on windows](https://github.com/AKEngels/CAST/wiki/How-to-build-googletest-on-windows)
+  * [How to install and build DFTB on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-install-and-build-DFTB--on-ECPC)
 * [How to build CAST](https://github.com/AKEngels/CAST/wiki/How-to-build-CAST)
 * Programming in CAST
   * [Settings in CAST.txt](https://github.com/AKEngels/CAST/wiki/Settings-in-CAST.txt)
