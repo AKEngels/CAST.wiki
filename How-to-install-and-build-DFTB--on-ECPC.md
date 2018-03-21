@@ -8,3 +8,5 @@
 - $ sudo make install
 
 [- in .cshrc: alias dftb+ /apps/dftbplus/bin/dftb+]
+
+see also: https://github.com/dftbplus/dftbplus/blob/master/INSTALL.rst
