@@ -23,7 +23,7 @@ On nodes 1 to 7 (?) some libraries are missing and can be found in the apps-fold
 setenv LD_LIBRARY_PATH /apps/lib64:${LD_LIBRARY_PATH} 
 (If you use the submit files saved in /apps/CAST/, you don't need to worry about that as the line is already added there.)
 
-The repository is already cloned for public use into the folder /apps/CAST/CAST. To update it just run the bash file update.sh as sudo user. It pulls the repo, runs premake and builds the three configurations "release_x64", "python_release_x64" and "armadillo_release_x64".
+The repository is already cloned for public use into the folder /apps/CAST/CAST. To update it just run the bash file update.sh as sudo user. It pulls the repo, runs premake and builds the three configurations "release_x64", "python_release_x64" and "armadillo_release_x64". There is also a bash script (run_test.sh) to run all tests. It also pulls the repo and runs premake. Then it builds the configuration "testing_x64" and runs it.
 
 ______________
 
