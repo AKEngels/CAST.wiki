@@ -11,7 +11,15 @@
 
 ______________
 
-...on ECPC:
+...on Linux:
+* clone git-repository 
+* Use cmd to enter folder optional_files/
+* Run "/apps/premake5/premake5 gmake"
+* Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64", "make config=armadillo_release_x64" or "make config=python_release_x64" (for the last one Python2.7 with development tools has to be installed on your system)
+* Executable is dropped in directory optional_files/build/
+______________
+
+...on (old) ECPC:
 
 * clone git-repository 
 * Use cmd to enter folder optional_files/
