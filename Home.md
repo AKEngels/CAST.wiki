@@ -10,6 +10,7 @@
 * Programming in CAST
   * [Settings in CAST.txt](https://github.com/AKEngels/CAST/wiki/Settings-in-CAST.txt)
   * [CAST and Python](https://github.com/AKEngels/CAST/wiki/CAST-and-Python)
+  * [Making interfaces fit for QM MM methods](https://github.com/AKEngels/CAST/wiki/Making-interfaces-fit-for-QM-MM-methods) 
 * Understanding CAST
   * [Guide to internal coordinates in CAST](https://github.com/AKEngels/CAST/wiki/Guide-to-internal-coordinates-in-CAST)
   * [Overview of calculation of nonbonded interactions in CAST](https://github.com/AKEngels/CAST/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
