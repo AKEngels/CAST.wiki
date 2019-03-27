@@ -19,12 +19,12 @@ ______________
 * Executable is dropped in directory optional_files/build/
 ______________
 
-...on (old) ECPC:
+...on UNICORN:
 
 * clone git-repository 
 * Use cmd to enter folder optional_files/
 * Run "/apps/premake5/premake5 gmake"
-* Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++-5" or "make config=armadillo_release_x64 CXX=g++-5"
+* Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++" or "make config=armadillo_release_x64 CXX=g++"
 * Executable is dropped in directory optional_files/build/
 
 On nodes 1 to 7 (?) some libraries are missing and can be found in the apps-folder instead. To find them the following line must be added in your submit or your .cshrc file:   
