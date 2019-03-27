@@ -1,6 +1,7 @@
 ...on Windows:
 
 * Clone the git-repository
+* run ''git submodule init'' and ''git submodule update'' to get submodules
 * Use cmd to enter folder optional_files/
 * Run "premake5 vs2017"
 * Open freshly build "project/CAST.sln"
@@ -11,25 +12,14 @@
 
 ______________
 
-...on Linux:
-* clone git-repository 
-* Use cmd to enter folder optional_files/
-* Run "/apps/premake5/premake5 gmake"
-* Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64", "make config=armadillo_release_x64" or "make config=python_release_x64" (for the last one Python2.7 with development tools has to be installed on your system)
-* Executable is dropped in directory optional_files/build/
-______________
-
-...on UNICORN:
+...on Linux (UNICORN):
 
 * clone git-repository 
+* run ''git submodule init'' and ''git submodule update'' to get submodules
 * Use cmd to enter folder optional_files/
 * Run "/apps/premake5/premake5 gmake"
-* Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64 CXX=g++" or "make config=armadillo_release_x64 CXX=g++"
+* Go to sub-directory optional_files/project/ of the git-repository and run "make config=release_x64", "make config=armadillo_release_x64" or "make config=python_release_x64"
 * Executable is dropped in directory optional_files/build/
-
-On nodes 1 to 7 (?) some libraries are missing and can be found in the apps-folder instead. To find them the following line must be added in your submit or your .cshrc file:   
-setenv LD_LIBRARY_PATH /apps/lib64:${LD_LIBRARY_PATH} 
-(If you use the submit files saved in /apps/CAST/, you don't need to worry about that as the line is already added there.)
 
 The repository is already cloned for public use into the folder /apps/CAST/CAST. To update it just run the bash file update.sh as sudo user. It pulls the repo, runs premake and builds the three configurations "release_x64", "python_release_x64" and "armadillo_release_x64". Furthermore it builds the configuration "testing_x64" and runs it. If tests fail it's is normally a sign that something doesn't work like it's supposed to.
 
