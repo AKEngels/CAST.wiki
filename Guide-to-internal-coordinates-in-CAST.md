@@ -62,3 +62,60 @@ Confused? Well Sir, in CAST a **coords::atom object has both internal and cartes
 Q: What are mains?
 
 A: Consider ethane, each dihedral rotation is "overdefined". Multiple dihedral angles have the same value. Therefore, if you would want to rotate this dihedral, you actually need to change several values since they are identical and describe the same angle. Therefore, use main dihedrals in CAST to change dihedral angles. The internal procedings will take care that all the "underlying" (bare) dihedrals are properly adjusted.
+
+***
+
+# Creation of internal coordinates
+
+The creation of internal indices and coordinates takes place in function ``refine_internals()`` in file ``coords_atoms.cc``. It calls the functions ``get_relatives()`` and ``append_atoms()`` which are also important for this.
+
+In order to see how the z-matrix is created let's look at an example. The following is a tinkerfile for a system consosting of an ethane molecule (CAUTION! indices are different from the example above) and a water molecule:
+
+```
+11        (charmm22.prm Parameter)
+     1  H     8.147952   -1.583782   -3.321000     1     4
+     2  H     9.086855   -3.054936   -3.829940     1     4
+     3  H     7.574121   -2.549369   -4.705345     1     4
+     4  C     8.071103   -2.620014   -3.714228    26     1     2     3     8
+     5  H     6.871486   -4.375160   -3.086501     1     8
+     6  H     6.162287   -2.808674   -2.709798     1     8
+     7  H     7.547320   -3.311831   -1.732754     1     8
+     8  C     7.133741   -3.345059   -2.763358    26     4     5     6     7 
+     9  O     4.92928    -5.47050    -4.43482    101    10    11
+    10  H     5.89928    -5.47050    -4.43482     88     9
+    11  H     4.60595    -4.79589    -5.05229     88     9
+```
+
+![Picture of ethane and water](https://i.imgur.com/EmnF9Og.png)
+
+So we go into the loop in function ``refine_internals()`` and start with i=0 which stands for the cartesian atom index 0 which means the H atom 1 in our tinkerfile (Remember that tinker starts counting with 1 whereas CAST starts with 0!). As the variable ``current_internal`` (which stands for the internal index) is also 0 this atom gets rooted and j ist set to numberOfAtoms, e.g. to 11. Now we go into the function ``get_relatives()``. 
+
+This function is determining which atoms (in internal indices) should be used for description of the internal coordinates of the current atom i. As the current atom i is a root atom its internal coordinates are not described relative to other atoms but relative to the coordinate system, so those "relative atoms" get the indices 11, 12 and 13 which are outside of the scope of the inputstructure. Later those ghost atoms will get coordinates which make it possible to exactly determine the position and rotation of the molecule (function ``rel_xyz()``) but this is not relevant now. 
+
+After those relative atoms are set the function ``get_relatives()`` is left. After that the cartesian and the internal index of the current atom are set and the index 0 is marked as ``done``. Then the function ``append_atoms()`` is called. This function now loops over all atoms that are bound to the current atom. 
+
+In our case this is just the C atom with cartesian index 3. This is now our next internal atom so the internal index of it is set to 1. Furthermore the ``get_relatives()`` function is called. In it the atom that defines the bonding internal coordinate is set to the atom whose bonding partners we were looping over, so in our case the atom 0. Relative angle and dihedral atom are set to the bonding and angle atom of this atom, i.e. to 11 and 12.  
+
+Now we are again in ``append_atoms()`` which now loops over all atoms bound to our current atom (C). The next atom which is bound to this is H atom 1 (cartesian index) which now gets internal index 2. Then in function ``get_relatives()`` its internal bonding partner is set to 1 (this is the C atom from which it was called) and its angle and dihedral partners are set to 0 and 11 respectively (bonding and angle atom of the C atom). As the H atom doesn't have any more bonding partners we continue the loop over the bonding partners of C so our next atom is H2 (cartesian) which gets internal index 3 and relative atoms 1, 0 and 14 (same procedure as before). The only remaining bonding partner of the C now is the other C atom (cartesian index 7) which gets internal index 4. Its relatives are again set to 1, 0 and 14 as we are still in the bonding partners of atom with internal index 1.
+
+Now we are looping over the bonding partners of the second C atom. The first of them is H atom with cartesian index 4 which gets internal index 5. Its bond relative is set to 4 (bonding C atom wich cartesian index 7) and its angle and dihedral relative to 1 and 0 (bonding and angle atom of C atom). The same is done for H atoms 5 (internal index 6) and 6 (internal index 7) which both also get the relatives 4, 1 and 0. After that the looping over the bonding partners comes to an end as we have done the whole first molecule (ethane).
+
+So we are back in our main loop in function ``refine_internals()``. The first atom that is not ``done`` yet is atom with cartesian index 8, i.e. the O atom of the water molecule which now gets internal index 8. I don't know exactly what the stuff with ``connect_it`` and ``decouple_internals`` does but obviously we don't find a connection and we don't decouple internals so j is calculated by ``current_internal - 1u`` which means it is 7 so it corresponds to the H atom with cartesian index 6. With this result we go into the function ``get_relatives()`` where the bonding atom of the O is set to 7 (j) and the angle and dihedral atoms of it are set to 4 and 1 (bonding and angle atom of 7). 
+
+After that we are again in function ``append_atoms()`` where we loop over the bonding partners of the O atom which are the two H atoms of the water molecule. They both get atom 8 (the O atom) as bonding relative and 7 and 4 as angle and dihedral relative because those are the bond and angle relative of the O atom.
+
+So now we have finished the construction of the internal coordinates and get the following z-matrix (numbers starting with 0):
+```
+int.      cart.     atom
+1         1         H
+2         4         C            1       bnd1
+3         2         H            2       bnd2         1       ang2
+4         3         H            2       bnd3         1       ang3        12       dih3
+5         8         C            2       bnd4         1       ang4        12       dih4
+6         5         H            5       bnd5         2       ang5         1       dih5
+7         6         H            5       bnd6         2       ang6         1       dih6
+8         7         H            5       bnd7         2       ang7         1       dih7
+9         9         O            8       bnd8         5       ang8         2       dih8
+10        10        H            9       bnd9         8       ang9         5       dih9
+11        11        H            9       bnd10        8       ang10        5       dih10
+```
