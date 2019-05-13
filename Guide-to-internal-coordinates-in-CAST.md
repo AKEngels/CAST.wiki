@@ -89,7 +89,7 @@ In order to see how the z-matrix is created let's look at an example. The follow
 
 ![Picture of ethane and water](https://i.imgur.com/EmnF9Og.png)
 
-So we go into the loop in function ``refine_internals()`` and start with i=0 which stands for the cartesian atom index 0 which means the H atom 1 in our tinkerfile (Remember that tinker starts counting with 1 whereas CAST starts with 0!). As the variable ``current_internal`` (which stands for the internal index) is also 0 this atom gets rooted and j ist set to numberOfAtoms, e.g. to 11. Now we go into the function ``get_relatives()``. 
+So we go into the loop in function ``refine_internals()`` and start with i=0 which stands for the cartesian atom index 0 which means the H atom 1 in our tinkerfile (Remember that tinker starts counting with 1 whereas CAST starts with 0!). As the variable ``current_internal`` (which stands for the internal index) is also 0 this atom gets rooted and j ist set to numberOfAtoms, i.e. to 11. Now we go into the function ``get_relatives()``. 
 
 This function is determining which atoms (in internal indices) should be used for description of the internal coordinates of the current atom i. As the current atom i is a root atom its internal coordinates are not described relative to other atoms but relative to the coordinate system, so those "relative atoms" get the indices 11, 12 and 13 which are outside of the scope of the inputstructure. Later those ghost atoms will get coordinates which make it possible to exactly determine the position and rotation of the molecule (function ``rel_xyz()``) but this is not relevant now. 
 
