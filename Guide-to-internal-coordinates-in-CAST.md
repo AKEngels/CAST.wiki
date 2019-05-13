@@ -4,55 +4,56 @@ First of, notice that CAST has an internal indexation of coordinates which is **
 
 ![Picture of ethane](http://i.imgur.com/Mb8Kygd.png)
 
-Now consider this table of the internals in CAST:
+Now consider this table of the internals in CAST: 
 
-| arbitrary index (ai) 	| cartesian index (ci) 	| internal index (ii) 	| bond partner 	| angle partner 	| dihedral partner 	|
-|----------------------	|----------------------	|---------------------	|--------------	|---------------	|------------------	|
-| 0                    	| 0                    	| 0                   	| 8            	| 9             	| 10               	|
-| 1                    	| 3                    	| 2                   	| 0            	| 8             	| 9                	|
-| 2                    	| 1                    	| 3                   	| 1            	| 0             	| 8                	|
-| 3                    	| 2                    	| 1                   	| 1            	| 0             	| 8                	|
-| 4                    	| 7                    	| 5                   	| 1            	| 0             	| 8                	|
-| 5                    	| 4                    	| 6                   	| 4            	| 1             	| 0                	|
-| 6                    	| 5                    	| 7                   	| 4            	| 1             	| 0                	|
-| 7                    	| 6                    	| 4                   	| 4            	| 1             	| 0                	|
+| cartesian index (ci) 	| internal index (ii) 	| bond partner 	| angle partner 	| dihedral partner 	|
+|----------------------	|---------------------	|--------------	|---------------	|------------------	|
+| 0                    	| 0                   	| 8            	| 9             	| 10               	|
+| 1                    	| 2                   	| 1            	| 0             	| 8                	|
+| 2                    	| 3                   	| 1            	| 0             	| 8                	|
+| 3                    	| 1                   	| 0            	| 8             	| 9                	|
+| 4                    	| 5                   	| 4            	| 1             	| 0                	|
+| 5                    	| 6                   	| 4            	| 1             	| 0                	|
+| 6                    	| 7                   	| 4            	| 1             	| 0                	|
+| 7                    	| 4                   	| 1            	| 0             	| 8                	|
 
 CAST starts indexing at atom 0 (notice that here all indices are zero). This atom is a hydrogen and only has one bond partner. This atom is considered next; it is the carbon with ci=3 and ai=1. The internal indices 8,9,10 stand for center-of-mass and rotation, this does need to be of concern here. Do not mistake them for internal coordinates, dont access them as if they were dihedrals or angles.
 
 
 OK now, how do we find out which atom (in cartesian indices) is bound to the atom with cartesian index 7?
 
-` size_t ii7 = coords.atom(7).a_to_i(); // =4`
-
-` size_t ib7 = coords.atom(ii7).ibond(); // =1`
-
-` size_t cb7 = coords.atom(ib7).i_to_a(); // =3`
-
+```
+size_t ii7 = coords.atoms(7).a_to_i();   // =4
+size_t ib7 = coords.atoms(ii7).ibond();  // =1
+size_t cb7 = coords.atoms(ib7).i_to_a(); // =3
+```
 
 Confused? Well Sir, in CAST a **coords::atom object has both internal and cartesian memberfunctions, identifieres and so on. HOWEVER: the internal relations correspond to a whole different atom, since it is accessed through the INTERNAL INDEXATION.** Let's practise again. Say for each dihedral you want to obtain the value of the angle and keep it if no hydrogen is part of the dihedral (it might therefore be considered a backbone dihedral):
 
-`bool all_hydrogen = true,`
+```
+      for (auto i=0; i< coords.atoms().size(); ++i)  // loop over all atoms (internal indices)
+      {
+        auto aib = coords.atoms(i).i_to_a();    // convert to cartesian index
 
-`for (auto i : atom(i).bound_internals())`
+        auto id = coords.atoms(i).idihedral();  // get dihedral atom (internal index)
+        if (id < coords.atoms().size())         // check if dihedral is real atom, not ghost atom
+        {
+          auto ad = coords.atoms(id).i_to_a();    // get cartesian index of dihedral atom
 
-`{`
+          // get cartesian indices of middle atoms of dihedral
+          auto ab = coords.atoms(coords.atoms(i).ibond()).i_to_a();  // bond atom
+          auto aa = coords.atoms(coords.atoms(i).iangle()).i_to_a(); // angle atom
 
-`auto aib = atom(i).i_to_a();`
-
-`if (atom(aib).number() != 1) `
-
-`{ `
-
-`do.stuff(); `
-
-`dihedral_we_want_to_keep = coords.intern(i).azimuth().radians();`
-
-`break; `
-
-`}`
-
-`}`
-
+          if (coords.atoms(aib).number() != 1 && coords.atoms(ab).number() != 1 &&
+            coords.atoms(aa).number() != 1 && coords.atoms(ad).number() != 1)         // atom is not hydrogen
+          {
+            auto dihedral_we_want_to_keep = coords.intern(i).azimuth(); // value of dihedral angle
+            std::cout <<"backbone dihedral between atoms "<<aib<<" , "<<ab<<" , "<<aa<<" and "<<ad<<" is "<< dihedral_we_want_to_keep << "\n";
+          }
+        }
+      }
+```
+Of course when applied on ethane we don't get any output here as we don't have any backbone dihedrals here. But you may try it on butane or on butanole, then you have one or two main dihedrals.
 
 
 ***
@@ -69,7 +70,7 @@ A: Consider ethane, each dihedral rotation is "overdefined". Multiple dihedral a
 
 The creation of internal indices and coordinates takes place in function ``refine_internals()`` in file ``coords_atoms.cc``. It calls the functions ``get_relatives()`` and ``append_atoms()`` which are also important for this.
 
-In order to see how the z-matrix is created let's look at an example. The following is a tinkerfile for a system consosting of an ethane molecule (CAUTION! indices are different from the example above) and a water molecule:
+In order to see how the z-matrix is created let's look at an example. The following is a tinkerfile for a system consisting of an ethane molecule and a water molecule:
 
 ```
 11        (charmm22.prm Parameter)
@@ -104,7 +105,7 @@ So we are back in our main loop in function ``refine_internals()``. The first at
 
 After that we are again in function ``append_atoms()`` where we loop over the bonding partners of the O atom which are the two H atoms of the water molecule. They both get atom 8 (the O atom) as bonding relative and 7 and 4 as angle and dihedral relative because those are the bond and angle relative of the O atom.
 
-So now we have finished the construction of the internal coordinates and get the following z-matrix (numbers starting with 0):
+So now we have finished the construction of the internal coordinates and get the following z-matrix (numbers starting with 0, some ghost atoms are not printed):
 ```
 int.      cart.     atom
 1         1         H
