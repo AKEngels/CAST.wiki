@@ -1,6 +1,9 @@
 # Welcome to the cast wiki!
 
 ### CURRENT PAGES:
+* Tutorials
+  * [Overall tutorial](https://github.com/AKEngels/CAST/blob/devel/manual/Tutorial/LaTeX/Tutorial.tex) (LaTeX file, not part of Wiki)
+  * [QM/MM Tutorial](https://github.com/AKEngels/CAST/wiki/QM-MM-tutorial)
 * Not really about CAST
   * [How to clone a github repository on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-clone-a-github-repository-on-ECPC)
   * [How to compile GCC on ECPC](https://github.com/AKEngels/CAST/wiki/How-to-compile-GCC-on-ECPC)
@@ -15,9 +18,6 @@
 * Understanding CAST
   * [Guide to internal coordinates in CAST](https://github.com/AKEngels/CAST/wiki/Guide-to-internal-coordinates-in-CAST)
   * [Overview of calculation of nonbonded interactions in CAST](https://github.com/AKEngels/CAST/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
-* Tutorials
-  * [Overall tutorial (LaTeX file)](https://github.com/AKEngels/CAST/blob/devel/manual/Tutorial/LaTeX/Tutorial.tex)
-  * [QM/MM Tutorial](https://github.com/AKEngels/CAST/wiki/QM-MM-tutorial)
 
 You  should really read these guides on branching workflow with git:
 http://nvie.com/posts/a-successful-git-branching-model/
