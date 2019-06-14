@@ -22,7 +22,7 @@ CAST starts indexing at atom 0 (notice that here all indices are zero). This ato
 
 OK now, how do we find out which atom (in cartesian indices) is bound to the atom with cartesian index 7?
 
-```
+```C++
 size_t ii7 = coords.atoms(7).a_to_i();   // =4
 size_t ib7 = coords.atoms(ii7).ibond();  // =1
 size_t cb7 = coords.atoms(ib7).i_to_a(); // =3
@@ -30,7 +30,7 @@ size_t cb7 = coords.atoms(ib7).i_to_a(); // =3
 
 Confused? Well Sir, in CAST a **coords::atom object has both internal and cartesian memberfunctions, identifieres and so on. HOWEVER: the internal relations correspond to a whole different atom, since it is accessed through the INTERNAL INDEXATION.** Let's practise again. Say for each dihedral you want to obtain the value of the angle and keep it if no hydrogen is part of the dihedral (it might therefore be considered a backbone dihedral):
 
-```
+```C++
       for (auto i=0; i< coords.atoms().size(); ++i)  // loop over all atoms (internal indices)
       {
         auto aib = coords.atoms(i).i_to_a();    // convert to cartesian index
