@@ -2,19 +2,32 @@ In this tutorial you will learn how to perform a QM/MM calculation in CAST with 
 
 # Content
 
-1. [ Description. ](#ext_prog)
+1. [ External programs you need ](#ext_prog)
+2. [Creation of tinkerstructure](#tinker)
+   1. [Clean up pdb and convert to xyz (Pymol)](#pdb2xyz)
+   2. [Convert xyz to tinker (CAST)](#xyz2tinker)
+3. [Choosing the QM region](#qm_region)
+4. [The real calculations](#calc)
+   1. [First calculation](#first)
+   2. [Electrostatic vs. mechanical embedding](#el_mech)
+   3. [Subtractive QM/MM](#oniom)
+   4. [Three-layer](#three_layer)
+5. [Conclusion](#conclusion)
 
 <a name="ext_prog"></a>
+
 # External programs you need 
 
 * [Pymol](https://pymol.org/2/)
 * [DFTB+](https://www.dftbplus.org/) 
 * [Psi4](http://www.psicode.org/) (only for three-layer)
 
+<a name="tinker"></a>
 # Creation of tinkerstructure
 
 The first thing we have to do is to prepare a tinkerstructure (for explanation of this format see [here](http://chembytes.wikidot.com/tnk-tut00)) that contains the protein system we want to investigate. The [Protein Data Bank](https://www.rcsb.org/) contains a lot of protein structures which can be downloaded. Here we will use the structure [2p7u](https://www.rcsb.org/structure/2p7u) which contains the enzyme rhodesain bound to an inhibitor.
 
+<a name="pdb2xyz"></a>
 ## Clean up pdb and convert to xyz (Pymol)
 
 The preferred program to process pdb files is pymol. So now we open pymol and first get our structure. This is done by typing ```fetch 2p7u``` into the command line inside this program. Now the protein-inhibitor system appears in the viewer. In order to better investigate the system we can display the aminoacid sequence by typing ```set seq_view, 1``` . There are a lot of aminoacids, displayed by their one-letter-code, the symbol "D1R" which is the inhibitor and a lot of water molecules, displayed by "O". We want to take a closer look at residue S10 which is a Serin. So we click on this letter in the sequence, then type ```hide all```  to hide everything and then display the selected residue as sticks by typing ``show sticks, sele `` . We see that the serin residue looks strange. It seems to be there twice. This is called alternate locations and means that in the crystal where the structure was taken from the residue had one position and in others it had the other position. As CAST can't deal with that we remove all locations except the first (for the whole system) by typing ```remove not (alt ''+A)```, followed by ```alter all, alt=''```.  We see that the serin residue looks "normal" now. The second thing we have to do before we can use the structure in CAST is to add hydrogen atoms which are not present in most X-ray structures. For some reason it is not possible to do that straight ahead but we have to save the structure without alternate locations and open it again. We do that by typing:
@@ -29,6 +42,7 @@ Now we can add hydrogen atoms by ``h_add``. We immediately see how the single ox
 
 For most structures we could now save our molecule as .xyz file and open it by CAST. However in this structure there is a small mistake in the structure. We take a closer look at the C-terminal Glycin. We see that the C-terminus doesn't end in a carboxyl group but in an aldehyde. To correct this we have to convert the hydrogen atom into an OH group. We do this by using the "Builder" which is opened by clicking on this button in the upper right corner of Pymol. In the window that appears we click on the button "O". Pymol tells us to pick atoms to replace with Oxygen so we click on the aldehyde H. According to our wishes it immediately gets converted into an OH group. So now we save our structure as a xyz-file by typing ``save 2p7u.xyz``  and close pymol.
 
+<a name="xyz2tinker"></a>
 ## Convert xyz to tinker (CAST)
 
 Now we will use CAST to convert this xyz-file to tinker format. So we open the CAST inputfile "CAST.txt". In it we have do choose the following options:
@@ -159,6 +173,7 @@ Now we run CAST. Besides the inputfile and the structurefile we now also need th
 
 Now we have created a structure file that we can use for any kinds of CAST calculations. In the next steps we will define a QM region and then perform a QM/MM calculation.
 
+<a name="qm_region"></a>
 # Choosing the QM region
 
 For doing a QM/MM calculation the next thing we have to do is choosing region which should be described by our QM program. This region will be given to CAST as a list of atom indices which are separated by commas. So we should now create this list. The easiest thing to do this is again the use of pymol. In order to do that we first convert our tinkerstructure back to a pdb file which can be better handled by pymol. (Of course we could also use the original pdb file but this is an approach which you can also use if your original structure is no pdb.) Converting tinkerstructures to pdb can be very easily done by CAST. The only option we have to change is ``task``  which we set to ``WRITE_PDB``. Then we run CAST.
@@ -176,8 +191,10 @@ These are the atom indices that define the QM region of our QM/MM calculation. W
 
 ![](https://imgur.com/kn9zHhu.png)
 
-# Calculations
+<a name="calc"></a>
+# The real calculations
 
+<a name="first"></a>
 ## First calculation
 
 Now we finally really want to start the QM/MM calculation. So we open the inputfile "CAST.txt" again and set a few options:
@@ -230,12 +247,14 @@ Total energy: 42417.6
 
 What we see here is first the energy of only the QM system (which is also written into the file "qm_system.arc" so we can look if we did everything right when defining the QM region), then the energy of only the MM system and then the interactions between those two systems. Those are discriminated into van der Waals interactions and bonded interactions. The coulomb interactions are zero as we used electrostatic embedding so that the coulomb interactions are included into the energy of the coulomb system. As we used an additive scheme here the total energy is just the sum of all the partial energies. 
 
+<a name="el_mech"></a>
 ## Electrostatic vs. mechanical embedding
 
 In the first calculation we used electrostatic embedding which means that electrostatic interactions between QM and MM system are taken into account by including the charge parameters of the MM atoms into the QM calculation as external charges. As in the case of bonded interactions some of the MM atoms are too close to the QM system and the corresponding interactions are already included in the bonded terms those atoms are not taken into account when creating the external charges. ``QMMMzerocharge_bonds  3`` means that MM atoms are excluded if they are 3 bonds or less between them and the next QM atom. In the same manner you can choose ``1`` or ``2`` here then atoms are only excluded of they are directly bound to a QM atom (``1``) or seperated by either 1 or 2 bonds (``2``).
 
 We can also use mechanical embedding, i. e. calculating the electrostatic interaction between QM and MM system as pairwise coulomb interactions of the MM charges. In order to do this we this we run the same calculation again but set the option ``QMMMzerocharge_bonds`` to 0 for activating mechanical embedding. Most of the partial energies are the same but now the coulomb interaction has a value (5.7) and the value of the QM energy has changed to -36450.0 so the total energy now is -40445.0 kcal/mol.
 
+<a name="oniom"></a>
 ## Subtractive QM/MM
 
 There is also a subtractive QM/MM scheme implemented into CAST. To choose this you have to set the ``interface`` to ``ONIOM`` instead of ``QMMM``. All the other options are the same for additive and subtractive scheme. If you run the subtractive scheme with the same options as above you get:
@@ -258,6 +277,7 @@ This approach has a few advantages over the additive scheme. As we calculated th
 
 Furthermore it is also possible to combine more than two different methods within the subtractive scheme. In CAST there is a THREE_LAYER interface implemented which can combine three different energy interfaces which is what we want to do in the next step.
 
+<a name="three_layer"></a>
 ## Three-layer
 
 In order to perform a three-layer calculation we first set the ``interface`` option in the CAST.txt file to ``THREE_LAYER``. Three-layer means we have a region which we want to describe very precisely, in our case we will use the program [Psi4](http://www.psicode.org/) for this. This region is called the *small* system and the method for it "QM method". Around this region we have another layer, called *intermediate* layer that should be described by an intermediate method (in our case DFTB, in CAST it is generally called SE for semiempirical). The rest of the molecule is still described by a forcefield.
@@ -302,6 +322,7 @@ So first the total system is calculated by the MM method (OPLSAA). This number i
 
 TOTAL = MM_big - MM_middle + SE_middle - SE_small + QM
 
+<a name="conclusion"></a>
 # Conclusion
 
 You have now seen how you can prepare a structure from the Protein Data Bank for calculations with CAST. Furthermore you have learned how to perform QM/MM and three-layer calculations with CAST by the examples of singlepoint (SP) calculations. Of course you can use those energy interfaces also together with the other tasks of CAST like optimizations or MD simulations. Have fun with it!
