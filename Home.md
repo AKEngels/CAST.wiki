@@ -15,6 +15,9 @@
 * Understanding CAST
   * [Guide to internal coordinates in CAST](https://github.com/AKEngels/CAST/wiki/Guide-to-internal-coordinates-in-CAST)
   * [Overview of calculation of nonbonded interactions in CAST](https://github.com/AKEngels/CAST/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
+* Tutorials
+  * [Overall tutorial (LaTeX file)](https://github.com/AKEngels/CAST/blob/devel/manual/Tutorial/LaTeX/Tutorial.tex)
+  * [QM/MM Tutorial](https://github.com/AKEngels/CAST/wiki/QM-MM-tutorial)
 
 You  should really read these guides on branching workflow with git:
 http://nvie.com/posts/a-successful-git-branching-model/
