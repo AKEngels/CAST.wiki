@@ -2,11 +2,34 @@ In this tutorial you will learn how to perform a molecular dynamics simulation i
 
 External programs you need: [VMD](https://www.ks.uiuc.edu/Research/vmd/)
 
+# Content
+
+1. [First example: NVE MD](#ext_prog)
+2. [Temperature stuff](#temp)
+   1. [MD simulation starting at non-zero temperature](#non-zero)
+   2. [Temperature scaling without thermostat](#temp_scale)
+   3. [Temperature scaling with Nosé-Hoover thermostat](#nose_hoover)
+6. [Velocity scaling](#veloscale)
+4. [Additional Potentials](#add_pot)
+   1. [Spherical potential](#spherical)
+   2. [Biased potential](#bias)
+7. [Trackoffset](#trackoffset)
+8. [Snapshot buffer](#snap_buffer)
+9. [Optimization of Snapshots](#snap_opt)
+10. [Pre-Optimization](#preopt)
+11. [Refinement](#refine)
+12. [Rattle](#rattle)
+13. [Restart broken simulations](#restart)
+14. [Pressure control](#press)
+15. [Conclusion](#conclusion)
+
+
+<a name="first"></a>
 # First example: NVE MD
 
 Files needed for this example:
 
-* structure file: [tridecaalanin.arc]() <mark>TODO: Link</mark>
+* structure file: [tridecaalanin.arc](https://github.com/AKEngels/CAST/blob/devel/optional_files/example_structurefiles/tridecaalanin.arc)
 * forcefield parameter file: oplsaa.prm (download from [tinker homepage](https://dasher.wustl.edu/tinker/distribution/params/))
 * CAST inputfile: CAST.txt
 
@@ -46,7 +69,12 @@ As outputfiles you get:
 
 What we have done here is to take a molecule, don't give it any temperature (i. e. none of the atoms has any velocity) and then let it move at a constant energy level. This means that in the beginning the molecule has only potential energy, no kinetic energy. During the simulation the potential energy gets lower (as the systems moves downwards on the potential energy surface) and the kinetic energy gets higher whereas the total energy remains constant. This can be seen nicely in "output_MD_TRACE.csv".
 
-# MD simulation starting at non-zero temperature
+<a name="temp"></a>
+# Temperature stuff
+
+<a name="non-zero"></a>
+
+## MD simulation starting at non-zero temperature
 
 Now we want the same behaviour as before (so we want a NVE ensemble where the total energy is constant) but we don't want to start at 0 K but at another temperature. So we add the following lines to our inputfile:
 
@@ -57,7 +85,8 @@ MDheat                 0     300
 
 With the first line we switch off temperature control (if we wouldn't CAST would keep the temperature at 300 K for the whole simulation time, see next section). The second line gives the starting temperature (300 K at step 0, i. e. at the beginning). If we take a look at "output_MD_TRACE.csv" we see that the simulation starts at around 300 K but then the temperature changes quite rapidly. The total energy however remains constant.
 
-# Temperature scaling without thermostat
+<a name="temp_scale"></a>
+## Temperature scaling without thermostat
 
 In order to activate temperature control add the following lines to your CAST.txt file:
 
@@ -73,7 +102,8 @@ With the first line we activate temperature control, i. e. the temperatures we g
 
 This simulation starts with 50K, keeps its temperature constant till 1000 steps, then rises it linearly to 300K at 2000 steps, decreases it back to 100K at 3000 steps and keeps it constant at 100K till the end of the simulation. This temperature behaviour can be seen very nicely in the file "output_MD_TRACE.csv" as it is done by direct velocity scaling which means that the temperature is scaled exactly to the desired temperature in every step. Of cause this means that energy is put it on taken out of the system so the total energy is not constant anymore. 
 
-# Temperature scaling with Nosé-Hoover thermostat
+<a name="nose_hoover"></a>
+## Temperature scaling with Nosé-Hoover thermostat
 
 For switching on the Nosé-Hoover thermostat add the following line to your inputfile:
 
@@ -104,6 +134,7 @@ Now we plot the temperature evolution during the simulations for the two differe
 
 So when Q is higher the temperature seems to react more slowly.
 
+<a name="veloscale"></a>
 # Velocity scaling
 
 In this section we will see what the option ``MDveloscale`` does. For this purpose we use a structure of ethane that looks like that:
@@ -153,7 +184,13 @@ Notice that the option MDveloscale is still switched off. Now we do the same cal
 
 We see that in the trajectory without veloscale the molecule moves outside of the window whereas in the trajectory with velocity scaling it stays in the same place. This is because the option ``MDveloscale`` removes the total translation and rotation of the molecule, both before the simulation starts and after every MD step. As normally this is what we want it is switched on by default if you don't give this option.
 
-# Spherical potential
+<a name="add_pot"></a>
+# Additional Potentials
+
+Of course you can also use the general bias potentials that are available for every task of CAST, i. e. spherical and cubic potentials and potentials on individual bonds, angles and torsions. For more information see our [manual](https://github.com/AKEngels/CAST/blob/devel/manual/castmanual.tex) (LaTeX file). Here only those biases will be described that are only for task MD.
+
+<a name="spherical"></a>
+## Spherical potential
 
 Now we will add a spherical potential to our MD. As example we use a cluster of 27 argon atoms. The tinkerstructure of the system ("argon.arc") looks like that:
 
@@ -229,9 +266,10 @@ Whereas the atoms constantly move away from each other without the spherical pot
 
 In order to avoid problems with velocities that are too high the radius of the inner potential should be chosen in a ways that none of the atoms in the starting structure feel the additional potential.
 
-**By the way...** There is also an option ``BIASspherical`` that works not only on MD simulations but also in any other task. In many cases you might also use this option (but you can only apply one potential here, not two). If you don't need a spherical bias but a rectangular one you might be interested in periodic boundaries which can be switched on with the keyword ``Periodics``.
+**By the way...** You might wonder why there is a spherical potential for task MD when there is also a spherical potential that is available in all tasks of CAST, i. e. also in MD simulations. This is a good question. I guess it has some historical reasons.
 
-# Biased potential
+<a name="bias"></a>
+## Biased potential
 
 Another possibility to add an additional potential to an MD simulation is the option ``MD_biased_potential``. There the potential is not centered around the geometrical center of the molecule but you can define an active site by choosing some atoms. The potential then depends on the distance to the active site:
 
@@ -239,7 +277,7 @@ Another possibility to add an additional potential to an MD simulation is the op
 * if the distance is bigger than the outer cutoff (second number in ``MDcutoff``) you have no movement
 * between these extremes a gradual scaling of the velocities is applied
 
-But let's see an example. For this we use the structure [ubq.arc]() <mark>TODO: link</mark> and the following CAST.txt:
+But let's see an example. For this we use the structure [ubq.arc](https://github.com/AKEngels/CAST/blob/devel/optional_files/example_structurefiles/ubq.arc) and the following CAST.txt:
 
 ```
 verbosity              3
@@ -285,6 +323,7 @@ There is one more option for the biased potential: ``MD_adjust_by_step``. If thi
 
 **By the way...** If you only want to fix certain atoms without scaling down their velocity you might rather do this with the general options ``FIXrange`` (give atom indices of atoms you want to fix) or ``FIXsphere`` (fix all atoms outside of a sphere of a given atom).
 
+<a name="trackoffset"></a>
 # Trackoffset
 
 With ``MDtrackoffset`` you can determine how many information is written to the outputfile "output_MD_TRACE.csv". The trajectory "output_MD_SNAP.arc" is not affected. To test this option just use the very first inputfile (or any other) and add the following line to it:
@@ -295,6 +334,7 @@ MDtrackoffset          100
 
 When opening the file "output_MD_TRACE.csv" you see that only every 100th frame is written into it.
 
+<a name="snap_buffer"></a>
 # Snapshot buffer
 
 With the option ``MDsnap_buffer`` you decide how many snapshots are saved before they are written into a file. To test it add the following line to you inputfile:
@@ -306,6 +346,7 @@ MDsnap_buffer          100
 
 The start CAST and break the run after some time. Look at how many snapshots are saved (by opening "output_MD_SNAP.arc" in VMD). There will always be multiples of 100 snapshots (i. e. 100, 200, 300, ...) because only when 100 snapshots are "full" they are written into file.
 
+<a name="snap_opt"></a>
 # Optimization of Snapshots
 
 When switching on the option ``MDsnap_opt`` every snapshot is optimized by a local optimization. To test it use the following options:
@@ -319,6 +360,7 @@ MDsnap_opt             1         # optimize snapshots
 
 Compare the console output at the end to the one you get if you just let the task LOCOPT run on your structure and you'll see that 10 local optimizations are performed, one for each snapshot.
 
+<a name="preopt"></a>
 # Pre-Optimization
 
 If you switch on ``MDpre_optimize`` a local optimization is performed before starting the simulation. For seeing this it might be a good idea to use a very short simulation so change the following:
@@ -331,6 +373,7 @@ MDpre_optimize         1         # perform preoptimization
 
 Again you can see the local optimization in the console output.
 
+<a name="refine"></a>
 # Refinement
 
 Refinement means that the pairlist for non-bonded interactions is newly built. This might be necessary if you use a cutoff because then atompairs whose distance was longer than the cutoff might move in a way that they are now nearer to each other or the other way round. If you're not sure what you're doing just set it to the recommended value of ``100`` (default is that there is no refinement). In order to see the refinement (as alert ``Refining structure/nonbondeds`` in console output, not as any effect) use the following inputfile:
@@ -362,6 +405,7 @@ MDsnap                 1000
 MDrefine_offset        10           # refinement every 10 steps
 ```
 
+<a name="rattle"></a>
 # Rattle
 
 With the rattle algorithm atom distances can be kept constant during the MD simulation. Mostly this algorithm is used to keep constant all bonds to any hydrogen atom. In order to do this add the following lines to the inputfile of the section before (you might set the ``MDrefine_offset`` to ``100``).
@@ -398,6 +442,7 @@ MDrattlebond        1      125
 MDrattledist        3
 ```
 
+<a name="restart"></a>
 # Restart broken simulations
 
 In some cases MD simulations break, often this is the case if velocities get too big. Normally then CAST gives a lot of zeros and/or NaNs and finally the program breaks.
@@ -441,12 +486,13 @@ MDrestart_if_broken    1
 
 In the console output you see that there is a lot bond breaking and starting again (in my case the first time between 700 and 800 steps) but in the outputfile "output_MD_TRACE.csv" you see that the temperature keeps rising normally (well, as normal as we told it). If we look at the trajectory with VMD we can see the structure unfolding and then jumping back to the starting structure when CAST recognizes it's broken.
 
+<a name="press"></a>
 # Pressure control
 
 It is also possible to perform a NPT simulation by controlling the pressure via Behrendsen barostat. It is important to know that it is only possible to use pressure control if periodic boundaries are activated because the pressure control is done by modification of the periodic box size. You can see this 
 in VMD if you plot the distance between two of the box atoms against the simulation timestep.
 
-So our example for this is a water box, [water.arc]() <mark>TODO: Link</mark>. This is our inputfile:
+So our example for this is a water box, [water.arc](https://github.com/AKEngels/CAST/blob/devel/optional_files/example_structurefiles/water.arc). This is our inputfile:
 
 ```
 #### GENERAL INFORMATION ####
@@ -490,6 +536,7 @@ variy quite strongly. However it is comparable to the results of a tinker calcul
 
 ``MDpcompress`` is the isothermal compressibility of the substance (the default value 0.000046 is for water) and ``MDpdelay barostat`` delay in picoseconds. It is needed to calculate the scaling factor for the box. When in doubt, just leave the default value of 2.0 ps.
 
+<a name="conclusion"></a>
 # Conclusion
 
 Now you have seen some examples of the currently working options for task ``MD`` in CAST. Two options that have not been mentioned are ``MDrestart_offset`` and ``MDresume``. These are for restarting a simulation that has broken for some reason at exactly the positions and velocities where it stopped. However saving and restarting a simulation does currently not work so I can't show an example for that. What is also not shown are the options for analyzing MD simulations ``MDana_pair``, ``MDanalyze_zones`` and ``MDzonewidth``. They are for plotting some data while doing an MD simulation. For details about them (and many of the other options please) see our [manual](https://github.com/AKEngels/CAST/blob/devel/manual/castmanual.tex) (LaTeX file).
