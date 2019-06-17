@@ -18,6 +18,7 @@
 * Understanding CAST
   * [Guide to internal coordinates in CAST](https://github.com/AKEngels/CAST/wiki/Guide-to-internal-coordinates-in-CAST)
   * [Overview of calculation of nonbonded interactions in CAST](https://github.com/AKEngels/CAST/wiki/Overview-of-calculation-of-nonbonded-interactions-in-CAST)
+ * [How to work with the archive](https://github.com/AKEngels/CAST/wiki/How-to-work-with-the-archive)
 
 You  should really read these guides on branching workflow with git:
 http://nvie.com/posts/a-successful-git-branching-model/
