@@ -1,5 +1,3 @@
-# How to work with the archive
-
 ## Motivation
 At some point, it became evident that we have too many branches that are not actively developed anymore but also have not been merged into devel cluttering up our repository. Since we do not want to permanently delete them, we decided to move them into an archive which can be found at https://github.com/AKEngels/CAST-archive.
 
