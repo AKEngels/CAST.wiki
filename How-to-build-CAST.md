@@ -10,6 +10,7 @@ Installation:
 
 - open Git CMD, go into the folder where you want to download the CAST folder
 - clone the repository by typing ``git clone https://github.com/AKEngels/CAST.git``
+- enter the folder containing the repository typing ``cd PathToRepository\CAST``
 - type ``git submodule update --init --recursive`` to get the submodules Eigen, Boost and Googletest
 - type ``cd submodules\boost`` to go into boost folder
 - build boost by typing first ``bootstrap.bat``, then ``.\b2 headers``
