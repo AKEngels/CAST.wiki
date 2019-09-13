@@ -15,7 +15,6 @@ In this tutorial you will learn how to perform a QM/MM calculation in CAST with 
 5. [Conclusion](#conclusion)
 
 <a name="ext_prog"></a>
-
 # External programs you need 
 
 * [Pymol](https://pymol.org/2/)
