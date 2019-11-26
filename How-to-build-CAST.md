@@ -11,7 +11,7 @@ Installation:
 - open Git CMD, go into the folder where you want to download the CAST folder
 - clone the repository by typing ``git clone https://github.com/AKEngels/CAST.git``
 - enter the folder containing the repository typing ``cd PathToRepository\CAST``
-- type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost and Googletest
+- type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost, Googletest and OPT++
 - type ``cd submodules\boost`` to go into boost folder
 - build boost by typing first ``bootstrap.bat``, then ``.\b2 headers``
 - go back to main CAST folder by typing ``cd ..`` twice
@@ -34,7 +34,7 @@ Installation:
 
 - open terminal, go into the folder where you want to download the CAST folder
 - clone the repository by typing ``git clone https://github.com/AKEngels/CAST.git``
-- type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost and Googletest
+- type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost, Googletest and OPT++
 - type ``cd submodules/boost`` to go into boost folder
 - build boost by typing first ``./bootstrap.sh``, then ``./b2 headers``
 - type ``cd ../../optional_files`` to go into that folder
@@ -50,5 +50,13 @@ Besides the release configuration there are also a few others:
 - The debug configuration is for debugging puposes. It is only recommended to use this if you want to develop in CAST.
 - The configurations which start with "Armadillo_" include the [Armadillo C++ linear algebra library]( http://arma.sourceforge.net/ ) which will speed up matrix operations considerably. This enhances the performance of the tasks ENTROPY and PCA specifically. To enable armadillo, compile CAST with the flag USE_ARMADILLO enabled. You (yes, you yourself) will have to make sure that the necessary include-files are included and the lapack / blas linear algebra libraries are found by the compiler. You might get some clues from the makefile which is found in the optional_files/project/ folder. While CAST officially supports armadillo and you should report bugs occuring in these routines, we are afraid we cannot offer support on how to compile CAST with external dependencies enabled. But don't worry, it is not complicated! On the [armadillo webpage](http://arma.sourceforge.net/ ) comprehensive information on how to compile programs with armadillo may be found.  Good luck :)
 - The configurations that start with "Python_" include python functions by the python API. When this is enabled the plotting features for tasks MD and FEP are activated. Furthermore the energy interface to DFTBaby is implemented with the python API so this interface is only available in these configurations. In order to be able to use it Python 2.7 with all necessary modules has to be installed on you machine. Information which modules that are can be found in the manual. If you have a 32bit version of python installed you can only compile CAST in 32bit mode, if you have python 64bit you can only CAST in 64bit mode. 
+- Configurations starting with "OPTpp_" include the [OPT++ library](https://software.sandia.gov/opt++/) so that you can use optimizers from this library for local optimizations. In order to use this configuration you have to compile OPT++ after getting the submodules and before running premake. On Linux the commands to compile them are the following, on Windows nobody knows:
+  ```
+  cd submodules/optpp
+  ./configure prefix=/path/to/CAST/submodules/optpp/build
+  make
+  make install
+  cd ../..
+  ```
 - Configurations that include "Testing" are testing configurations so they can't be used to run calculations but only run the tests. In order to run the tests just compile this configuration and then use a terminal to go into the build-folder where you run the program ``CAST_win_x64_testing``. If everything in the output is green all is fine. **Attention!** Tests do not work if there is a CAST inputfile in the folder where you run the tests!
 
