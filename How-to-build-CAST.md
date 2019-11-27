@@ -34,6 +34,7 @@ Installation:
 
 - open terminal, go into the folder where you want to download the CAST folder
 - clone the repository by typing ``git clone https://github.com/AKEngels/CAST.git``
+- go into CAST folder by typing ``cd CAST``
 - type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost, Googletest and OPT++
 - type ``cd submodules/boost`` to go into boost folder
 - build boost by typing first ``./bootstrap.sh``, then ``./b2 headers``
