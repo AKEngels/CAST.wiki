@@ -12,6 +12,7 @@ Installation:
 - clone the repository by typing ``git clone https://github.com/AKEngels/CAST.git``
 - enter the folder containing the repository typing ``cd PathToRepository\CAST``
 - type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost, Googletest and OPT++
+- Sometimes, you have to run ``git submodule sync`` before the previous command to make things work. This is due to the way the matrix library eigen is hosted, it is not up to us.
 - type ``cd submodules\boost`` to go into boost folder
 - build boost by typing first ``bootstrap.bat``, then ``.\b2 headers``
 - go back to main CAST folder by typing ``cd ..`` twice
@@ -36,6 +37,7 @@ Installation:
 - clone the repository by typing ``git clone https://github.com/AKEngels/CAST.git``
 - go into CAST folder by typing ``cd CAST``
 - type ``git submodule update --init --recursive`` to get the submodules Eigen, Alglib, Boost, Googletest and OPT++
+- Sometimes, you have to run ``git submodule sync`` before the previous command to make things work. This is due to the way the matrix library eigen is hosted, it is not up to us.
 - type ``cd submodules/boost`` to go into boost folder
 - build boost by typing first ``./bootstrap.sh``, then ``./b2 headers``
 - type ``cd ../../optional_files`` to go into that folder
