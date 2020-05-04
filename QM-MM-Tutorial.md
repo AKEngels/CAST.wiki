@@ -202,7 +202,7 @@ Now we finally really want to start the QM/MM calculation. So we open the inputf
 
 ```
 task                  SP               # do a singlepoint calculation
-interface             QMMM             # use additive QM/MM interface
+interface             QMMM_A           # use additive QM/MM interface
 paramfile             oplsaa_mod2.prm  # file with the forcefield parameters for MM
 
 #################### QM/MM OPTIONS ##########################
@@ -257,7 +257,7 @@ We can also use mechanical embedding, i. e. calculating the electrostatic intera
 <a name="oniom"></a>
 ## Subtractive QM/MM
 
-There is also a subtractive QM/MM scheme implemented into CAST. To choose this you have to set the ``interface`` to ``ONIOM`` instead of ``QMMM``. All the other options are the same for additive and subtractive scheme. If you run the subtractive scheme with the same options as above you get:
+There is also a subtractive QM/MM scheme implemented into CAST. To choose this you have to set the ``interface`` to ``QMMM_S`` instead of ``QMMM_A``. All the other options are the same for additive and subtractive scheme. If you run the subtractive scheme with the same options as above you get:
 
 ```
 QM-atoms: 43
@@ -329,4 +329,4 @@ TOTAL = MM_big - MM_middle + SE_middle - SE_small + QM
 
 You have now seen how you can prepare a structure from the Protein Data Bank for calculations with CAST. Furthermore you have learned how to perform QM/MM and three-layer calculations with CAST by the examples of singlepoint (SP) calculations. Of course you can use those energy interfaces also together with the other tasks of CAST like optimizations or MD simulations. Have fun with it!
 
-Date: 29 Aug 2019
+Date: 29 Aug 2019 (name of interfaces changed on 04 May 2020)
