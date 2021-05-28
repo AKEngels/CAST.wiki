@@ -1,9 +1,9 @@
-### Windows
+## Windows
 
 Prerequisites:
 
 - Git, e.g. [Git for Windows](https://gitforwindows.org/)
-- [Premake5](https://premake.github.io/) (yes, the alpha version)
+- [Premake5](https://premake.github.io/) (yes, the alpha version) or CMake (bundled with Visual Studio)
 - [Visual Studio](https://visualstudio.microsoft.com/de/downloads/)
 
 Installation:
@@ -16,6 +16,9 @@ Installation:
 - type ``cd submodules\boost`` to go into boost folder
 - build boost by typing first ``bootstrap.bat``, then ``.\b2 headers``
 - go back to main CAST folder by typing ``cd ..`` twice
+
+From here, the procedure depends on the build system:
+### Premake
 - type ``cd optional_files`` to go into that folder
 - copy the ``premake5.exe`` into this folder (or add the folder where this exe is to the path variable)
 - type ``premake5 vs2019`` to create a visual studio project
@@ -23,13 +26,20 @@ Installation:
 - choose configuration "Release" and your system architecture (probably "x64"), then compile CAST (in German version of Visual Studio: Erstellen -> CAST erstellen)
 - the program is called ``CAST_win_x64_release.exe`` and dropped into folder ``optional_files/build``
 
+### CMake
+- Open the `CMakeLists.txt` in Visual Studio and follow the instructions.
+- For further information on configuring CMake builds, please refer to the [relevant Visual Studio documentation](https://docs.microsoft.com/en-us/cpp/build/customize-cmake-settings?view=msvc-160).
+- The executable is called `CAST.exe` and dropped in the folder `out/build/<build configuration>`
+- For information on launch settings please refer to the [launch.vs.json schema reference](https://docs.microsoft.com/en-us/cpp/build/launch-vs-schema-reference-cpp?view=msvc-160).
+
 ### Linux
 
 Prerequisites:
 
 - Git (normally already installed)
-- [Premake5](https://premake.github.io/) (yes, the alpha version)
+- [Premake5](https://premake.github.io/) (yes, the alpha version) or CMake 3.15+
 - g++ compiler (normally already installed)
+- `make` (normally already installed). With CMake, alternatives such as [Ninja](https://ninja-build.org/) can be used.
 
 Installation:
 
@@ -40,13 +50,16 @@ Installation:
 - Sometimes, you have to run ``git submodule sync`` before the previous command to make things work. This is due to the way the matrix library eigen is hosted, it is not up to us.
 - type ``cd submodules/boost`` to go into boost folder
 - build boost by typing first ``./bootstrap.sh``, then ``./b2 headers``
+
+From here, the procedure depends on the build system:
+### Premake
 - type ``cd ../../optional_files`` to go into that folder
 - type ``premake5 gmake`` to create a makefile (for this premake needs to be in your path environment variable)
 - type ``cd project`` to enter project folder
 - type ``make config=release_x64`` to compile CAST
 - the program is called ``CAST_win_x64_release`` and dropped into folder ``optional_files/build``
 
-### Different configurations
+#### Different configurations
 
 Besides the release configuration there are also a few others:
 
@@ -63,3 +76,14 @@ Besides the release configuration there are also a few others:
   ```
 - Configurations that include "Testing" are testing configurations so they can't be used to run calculations but only run the tests. In order to run the tests just compile this configuration and then use a terminal to go into the build-folder where you run the program ``CAST_win_x64_testing``. If everything in the output is green all is fine. **Attention!** Tests do not work if there is a CAST inputfile in the folder where you run the tests!
 
+### CMake
+- CMake build are usually run in a separate directory the location of which is chosen by the user. Therefore, in the repository's main directory, type `mkdir build` and `cd build`.
+- Next, configure your CMake build using `cmake .. <options...>`. The most relevant options are:
+  - `-DCMAKE_BUILD_TYPE=<type>` where `<type>` is one of `Debug`, `Release`, `MinSizeRel` and `RelWithDebInfo`. Rather self-explanatory. Controls compiler optimization and debug symbol generation.
+  - `-DCMAKE_CXX_COMPILER=<compiler>` The C++ compiler to use. Defaults to `c++` which is an alias for g++.
+  - `-DCAST_USE_ARMADILLO=<On|Off>` Whether to use Armadillo as mathmatrix backend. Defaults to off.
+  - `-DCAST_USE_OPTPP=<On|Off>` Whether to enable the [OPT++ library](https://software.sandia.gov/opt++/) features. Requires that `-DCMAKE_SYSTEM_LIBRARY_PATH=<path>` is set to the OPT++ installation directory. Defaults to off.
+  - `-DCAST_USE_PYTHON=<On|Off>` Whether to enable the Python integration. As with the Premake build system, this requires that Python 2.7 is installed. Defaults to off.
+- Next, build CAST with `make`. To skip building unit tests, use `make CAST`.
+- The CAST exetutable is called `CAST`. The unit tests are in the executable `CAST_test`.
+- If you need multiple configurations (e. g. Debug/Release, Eigen/Armadillo...) you can build them in separate directories.
